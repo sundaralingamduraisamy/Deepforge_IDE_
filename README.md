@@ -5,24 +5,30 @@ A team of AI agents first **chooses the best model for every job** from all the 
 have access to (commercial APIs and open-source models), then plans, writes, compiles and
 automatically repairs the project until it builds **without errors**, and shows it in a live preview.
 
-> Final-year B.Tech project · React 19 · Three.js · FastAPI · LangGraph
+> Final-year B.Tech project. React 19, Three.js, FastAPI, LangGraph.
 
 ---
 
-## ✨ Highlights
+## Highlights
 
-| | |
+| Feature | What it does |
 |---|---|
-| 🛰️ **Model Scout (runs first)** | Discovers every model your keys unlock (Groq, OpenAI, Anthropic, Google Gemini, OpenRouter, local Ollama), scores each for 5 agent roles, **live-pings** the top candidates and assigns a primary + fallback chain per role. |
-| 🧱 **Build-verified output** | Every generated project is type-checked with `tsc` and compiled with `vite build` (Python files with `py_compile`). Errors are sent to a **Build Fixer** agent and rebuilt, up to 3 times. |
-| 🔁 **Multi-turn editing** | Ask for changes ("add dark mode"). The Editor agent patches the existing files and the project is rebuilt and re-verified. |
-| 🌌 **3D motion UI** | React Three Fiber scene where each pipeline agent is an orbiting node that lights up live, glassmorphism panels, Framer Motion transitions, Monaco code viewer, device-size live preview. |
-| 📊 **Mission Control** | Real telemetry stored in SQLite: tokens per model, latency per agent, fallback count, build pass rate, first-try vs auto-fixed builds. |
-| 🔐 **Secure by default** | Localhost-only, optional access token, strict CORS, path-traversal-safe file writes, sandboxed preview iframe, API keys never returned to the browser. |
+| **Model Scout (runs first)** | Discovers every model your keys unlock (Groq, OpenAI, Anthropic, Google Gemini, OpenRouter, local Ollama), scores each for 5 agent roles, **live-pings** the top candidates and assigns a primary + fallback chain per role. A provider that is out of credit is skipped automatically. |
+| **Build-verified output** | Every generated project is type-checked with `tsc` and compiled with `vite build`. Deterministic repairs fix common mistakes first, then a **Build Fixer** agent repairs the rest and the project is rebuilt, up to 3 times. |
+| **Multi-turn editing** | Ask for changes ("add dark mode"). The Editor agent patches the existing files and the project is rebuilt and re-verified. |
+| **Live 3D agent graph** | Scout, Architect, Coder, Builder, Fixer and Preview as 3D nodes. The active agent spins up and data packets flow along the links into it. |
+| **Live code + preview** | Code streams in character by character as the model writes it, next to the live preview of the app. |
+| **Self-building 3D structure** | Files drop into a 3D tree as they are written. Files named in build errors pulse red until fixed. Click a file to open it. |
+| **3D device preview** | The generated app runs inside laptop, tablet and phone frames that tilt with the cursor. |
+| **Command palette** | Ctrl+K to jump to any page, file or project, rebuild, switch model strategy or stop a run. |
+| **Cinematic navigation** | One 3D scene behind every page; the camera flies to a new station on each page change. |
+| **Telemetry** | Cockpit gauges for tokens per second, latency, tokens, estimated cost and build health, plus a Telemetry page backed by SQLite. |
+| **Reliable previews** | Storage shim for the sandboxed preview, runtime error reporting with one-click auto-fix, and placeholders for dead image links. |
+| **Secure by default** | Localhost-only, optional access token, strict CORS, path-traversal-safe file writes, sandboxed preview iframe, API keys never returned to the browser. |
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -65,7 +71,7 @@ flowchart LR
 
 ---
 
-## 🚀 Getting started (Windows)
+## Getting started (Windows)
 
 **Requirements:** Python 3.11+ (3.13 recommended) and Node.js 20+ (22 LTS recommended).
 
@@ -103,10 +109,10 @@ After that, each generated project builds in a few seconds.
 
 ---
 
-## 📁 Project structure
+## Project structure
 
 ```
-deepagent-8/
+Deepforge_IDE_/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              FastAPI app, CORS, lifespan
@@ -124,6 +130,7 @@ deepagent-8/
 │   │   │   ├── scout.py         Model Scout: score, verify, select
 │   │   │   └── invoke.py        role execution with fallback chain + metrics
 │   │   ├── build/
+│   │   │   ├── repair.py        deterministic repairs before and after each build
 │   │   │   ├── files.py         safe paths, <file> block parser
 │   │   │   ├── template.py      React/Vite/Tailwind template for generated apps
 │   │   │   └── runner.py        tsc / vite / py_compile / node --check
@@ -136,9 +143,9 @@ deepagent-8/
 │   └── run.py
 ├── frontend/
 │   └── src/
-│       ├── three/ForgeScene.tsx 3D agent-network scene (R3F + bloom)
-│       ├── pages/               Studio, Model Arena, Projects, Mission Control, Settings
-│       ├── components/          pipeline track, scout panel, workbench, chat, UI kit
+│       ├── three/               3D scenes: agent graph, file structure, forge floor, model map, page backdrop
+│       ├── pages/               Studio, Model Arena, Projects, Telemetry, Settings
+│       ├── components/          workbench, live code, device stage, command palette, telemetry HUD, UI kit
 │       ├── store/studio.ts      Zustand store + WebSocket client
 │       └── lib/                 API client, types, helpers
 ├── start.bat / start.sh
@@ -147,7 +154,7 @@ deepagent-8/
 
 ---
 
-## 🔌 API
+## API
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -168,7 +175,7 @@ With `DEBUG=true` the interactive docs are at http://localhost:8000/docs.
 
 ---
 
-## 🧪 Tests
+## Tests
 
 ```bash
 cd backend
@@ -185,7 +192,7 @@ Frontend: `cd frontend && npm run lint && npm run build`.
 
 ---
 
-## 🔐 Security notes
+## Security notes
 
 - The API listens on `127.0.0.1` only. Set `HOST=0.0.0.0` *and* `ACCESS_TOKEN` to share it on a network.
 - Generated file paths are normalised and rejected if absolute, containing `..`, or targeting
@@ -195,7 +202,7 @@ Frontend: `cd frontend && npm run lint && npm run build`.
 
 ---
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -214,7 +221,3 @@ Frontend: `cd frontend && npm run lint && npm run build`.
 - The edit flow works: sessions persist in SQLite and the WebSocket is reused.
 - Security: removed the export endpoint's path traversal and token-in-`.env` writes, closed CORS, added an optional token and a sandboxed preview.
 - New UI: no more fake demo data. Every number on screen comes from the backend.
-
-
-
-http://localhost:5173
